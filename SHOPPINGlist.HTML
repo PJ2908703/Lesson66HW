@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: blue;
+            color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <h1>Add your shopping list.</h1>
+
+    <form id="Brain">
+       <input id="Is" type="text">
+       <button>Submit</button>
+    </form>
+
+    <ul id="Rot"></ul>
+
+    <script>
+        var Brain = document.getElementById("Brain")
+        var Is = document.getElementById("Is")
+        var Rot = document.getElementById("Rot")
+
+        Brain.addEventListener("submit",
+            function(event){
+            event.preventDefault()
+            creatItem(Is.value)
+        })
+
+        function creatItem (inputItem){
+            var items = `<li>${inputItem}
+                <button onclick="deleteElement(this)">Delete</button></li>`
+                    Rot.insertAdjacentHTML("beforeend",items)
+                    Is.value=""
+                    Is.focus()
+        }
+
+        function deleteElement (ElementToDelete){
+            ElementToDelete.parentElement.remove()
+        }
+    </script>
+</body>
+</html>
